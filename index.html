@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Salon AI Dashboard</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Poppins', sans-serif;
+}
+
+body {
+  background: #0f0f14;
+  color: white;
+  overflow: hidden;
+}
+
+/* Loading Screen */
+#loader {
+  position: fixed;
+  width: 100%;
+  height: 100%;
+  background: #0f0f14;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 9999;
+  flex-direction: column;
+}
+
+.loader-circle {
+  width: 80px;
+  height: 80px;
+  border: 4px solid #333;
+  border-top: 4px solid #ff2e88;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  100% { transform: rotate(360deg); }
+}
+
+.container {
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  text-align: center;
+  animation: fadeIn 1s ease forwards;
+}
+
+.hidden { display: none; }
+
+h1 {
+  margin-bottom: 30px;
+  font-weight: 600;
+  letter-spacing: 1px;
+}
+
+select, input {
+  width: 280px;
+  padding: 12px;
+  margin: 10px;
+  border-radius: 12px;
+  border: 1px solid #333;
+  background: #1a1a22;
+  color: white;
+  outline: none;
+  transition: 0.3s ease;
+}
+
+select:focus, input:focus {
+  border-color: #ff2e88;
+  box-shadow: 0 0 15px #ff2e8888;
+}
+
+button {
+  padding: 12px 28px;
+  margin-top: 15px;
+  border-radius: 30px;
+  border: none;
+  background: linear-gradient(90deg, #ff2e88, #7a5cff);
+  color: white;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.3s ease;
+}
+
+button:hover {
+  transform: scale(1.05);
+  box-shadow: 0 0 20px #ff2e88;
+}
+
+.card {
+  padding: 40px;
+  border-radius: 20px;
+  background: #14141c;
+  box-shadow: 0 0 25px rgba(255,46,136,0.3);
+  animation: glow 3s infinite alternate;
+}
+
+@keyframes glow {
+  from { box-shadow: 0 0 20px rgba(255,46,136,0.3); }
+  to { box-shadow: 0 0 35px rgba(122,92,255,0.6); }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.footer {
+  position: absolute;
+  bottom: 20px;
+  font-size: 12px;
+  color: #aaa;
+}
+</style>
+</head>
+
+<body>
+
+<!-- LOADER -->
+<div id="loader">
+  <div class="loader-circle"></div>
+  <p style="margin-top:20px;color:#aaa;">Launching AI Salon Dashboard...</p>
+</div>
+
+<!-- STEP 1 -->
+<div id="step1" class="container hidden">
+  <div class="card">
+    <h1>Select Salon</h1>
+    <select id="salonSelect">
+      <option value="">Choose Salon</option>
+      <option>Jawed Habib</option>
+      <option>Lakmé Salon</option>
+      <option>Enrich Salon</option>
+      <option>Toni & Guy</option>
+      <option>Looks Salon</option>
+    </select>
+    <br>
+    <button onclick="goToStep2()">Next</button>
+  </div>
+</div>
+
+<!-- STEP 2 -->
+<div id="step2" class="container hidden">
+  <div class="card">
+    <h1>Select Branch</h1>
+    <select id="branchSelect">
+      <option value="">Choose Branch</option>
+      <option>Viman Nagar</option>
+      <option>Kharadi</option>
+      <option>Hadapsar</option>
+      <option>Wagholi</option>
+      <option>Koregaon Park</option>
+    </select>
+    <br>
+    <button onclick="goToLogin()">Continue</button>
+  </div>
+</div>
+
+<!-- STEP 3 LOGIN -->
+<div id="step3" class="container hidden">
+  <div class="card">
+    <h1>Branch Login</h1>
+    <input type="text" id="username" placeholder="Username" />
+    <input type="password" id="password" placeholder="Password" />
+    <br>
+    <button onclick="login()">Login</button>
+    <p id="error" style="color:#ff4d6d;margin-top:10px;"></p>
+  </div>
+</div>
+
+<div class="footer">
+  Powered by n8n AI Automation • Hackathon Project
+</div>
+
+<script>
+setTimeout(() => {
+  document.getElementById("loader").style.display = "none";
+  document.getElementById("step1").classList.remove("hidden");
+}, 2000);
+
+function goToStep2() {
+  const salon = document.getElementById("salonSelect").value;
+  if (!salon) return alert("Please select a salon.");
+  document.getElementById("step1").classList.add("hidden");
+  document.getElementById("step2").classList.remove("hidden");
+}
+
+function goToLogin() {
+  const branch = document.getElementById("branchSelect").value;
+  if (!branch) return alert("Please select a branch.");
+  document.getElementById("step2").classList.add("hidden");
+  document.getElementById("step3").classList.remove("hidden");
+}
+
+/* SET LOGIN CREDENTIALS */
+const users = {
+  "admin": "salon123",
+  "manager": "branch456",
+  "owner": "ai789"
+};
+
+function login() {
+  const user = document.getElementById("username").value;
+  const pass = document.getElementById("password").value;
+
+  if (users[user] && users[user] === pass) {
+    window.location.href = "https://docs.google.com/forms/d/e/1FAIpQLSdUSgeiam_75Uz8I0yy9cGqNaUZFF_iiQp6e0js_ajPLHOxbw/viewform?usp=publish-editor";
+  } else {
+    document.getElementById("error").innerText = "Invalid credentials. Try again.";
+  }
+}
+</script>
+
+</body>
+</html>
